@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="antialiased">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mercado Dona Balbina | Tradição Premium</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- GSAP & Lenis -->
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.33/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#1F3D2B',    
+                            medium: '#3A6B4B',  
+                            light: '#F5E6D3',   
+                            warm: '#EAD7B7',    
+                            white: '#FFFFFF'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+</head>
+<body class="selection:bg-brand-dark selection:text-brand-light">
+
+    <div class="noise"></div>
+    <div class="custom-cursor" id="custom-cursor"></div>
+
+    <!-- Preloader Cinematográfico -->
+    <div id="preloader" class="fixed inset-0 bg-brand-dark z-[9999] flex flex-col items-center justify-center text-brand-light">
+        <div class="overflow-hidden">
+            <h1 class="text-4xl md:text-6xl font-serif" style="transform: translateY(100%);" id="loader-text">Dona Balbina</h1>
+        </div>
+        <div class="w-48 h-[1px] bg-brand-light/20 mt-8 overflow-hidden relative">
+            <div class="absolute top-0 left-0 h-full bg-brand-warm w-0" id="loader-bar"></div>
+        </div>
+    </div>
+
+    <!-- Header Minimalista -->
+    <header class="fixed w-full top-0 p-6 md:p-10 z-50 flex justify-between items-start mix-blend-difference text-white">
+        <div class="text-xs uppercase tracking-[0.3em] font-sans hover-trigger w-1/3 hidden md:block opacity-0" id="head-1">
+            Desde<br>1988
+        </div>
+        
+        <a href="#" class="hover-trigger flex justify-center w-1/2 md:w-1/3 opacity-0" id="head-2">
+            <span class="text-2xl font-serif italic tracking-wide">Dona Balbina</span>
+        </a>
+
+        <div class="w-1/2 md:w-1/3 flex justify-end opacity-0" id="head-3">
+            <button class="text-xs uppercase tracking-[0.3em] font-sans hover-trigger flex items-center gap-2">
+                Menu <div class="w-2 h-2 rounded-full bg-white"></div>
+            </button>
+        </div>
+    </header>
+
+    <main id="smooth-wrapper">
+        <div id="smooth-content">
+
+            <!-- HERO EDITORIAL -->
+            <section class="relative w-full h-screen flex flex-col justify-center px-6 md:px-12 bg-brand-light overflow-hidden" id="hero">
+                
+                <div class="hero-img-wrapper w-[45vw] h-[32vh] sm:w-[40vw] sm:h-[35vh] md:w-64 md:h-80 lg:w-80 lg:h-[450px] right-[-5%] top-[8%] md:top-[5%] z-0 shadow-2xl opacity-90 md:opacity-90 rounded-2xl" data-speed="0.05">
+                    <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Frescor">
+                </div>
+                <div class="hero-img-wrapper w-[38vw] h-[28vh] sm:w-[35vw] sm:h-[30vh] md:w-48 md:h-64 lg:w-[300px] lg:h-[400px] left-[-5%] bottom-[14%] md:bottom-[-5%] z-0 shadow-xl opacity-90 md:opacity-90 rounded-2xl" data-speed="-0.04">
+                    <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Padaria">
+                </div>
+
+                <div class="relative z-20 flex flex-col pointer-events-none mt-16 md:mt-0 w-full max-w-[1400px] mx-auto h-full justify-center gap-4 md:gap-8">
+                    
+                    <div class="text-left w-full pl-[5%] md:pl-[10%]">
+                        <h1 class="text-[19vw] md:text-[13vw] font-serif leading-[0.8] tracking-tighter text-brand-dark hero-title block">TRADIÇÃO</h1>
+                    </div>
+                    
+                    <div class="text-right w-full pr-[5%] md:pr-[10%] mt-2 md:mt-4">
+                        <h1 class="text-[16vw] md:text-[11vw] font-serif leading-[0.8] tracking-tighter text-outline hero-title block">& QUALIDADE</h1>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- MARQUEE INFINITO -->
+            <div class="py-6 bg-brand-dark text-brand-light border-y border-brand-warm/30 overflow-hidden flex" id="marquee">
+                <div class="marquee-wrapper">
+                    <div class="marquee-content text-2xl md:text-4xl font-serif italic tracking-wide px-4">
+                        FRESCO • ARTESANAL • FAMILIAR • PREMIUM • DESDE 1988 • O CORAÇÃO DE PARACAMBI • 
+                    </div>
+                    <div class="marquee-content text-2xl md:text-4xl font-serif italic tracking-wide px-4">
+                        FRESCO • ARTESANAL • FAMILIAR • PREMIUM • DESDE 1988 • O CORAÇÃO DE PARACAMBI • 
+                    </div>
+                </div>
+            </div>
+
+            <!-- SOBRE NÓS -->
+            <section class="w-full bg-brand-light relative z-20 py-32 px-6 md:px-12">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-12">
+                    <div class="md:col-span-5 h-[50vh] md:h-[120vh] relative">
+                        <div class="sticky top-32 w-full h-[60vh] overflow-hidden rounded-xl" id="about-img">
+                            <img src="https://images.unsplash.com/photo-1578916171728-46686eac8d58?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="História" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                    <div class="md:col-span-7 flex flex-col justify-center py-20 md:py-0 md:pl-20">
+                        <span class="text-sm uppercase tracking-[0.2em] mb-10 block font-sans">Nossa Essência</span>
+                        <h2 class="text-4xl md:text-6xl font-serif leading-tight text-brand-dark mb-12" id="about-text-1">
+                            Não somos apenas um mercado. Somos o aroma do pão quente e a lembrança de um tempo onde cada cliente era um amigo.
+                        </h2>
+                        <p class="text-lg md:text-xl font-sans font-light leading-relaxed max-w-lg" id="about-text-2">
+                            Fundado em 1988, o Mercado Dona Balbina mantém viva a tradição de selecionar rigorosamente cada produto que chega à sua mesa. Unimos o requinte de um empório europeu ao calor humano inconfundível da nossa região.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PRODUTOS INTERATIVOS (Accordion) -->
+            <section class="w-full bg-brand-dark pt-32 pb-0 relative z-10" id="selecao">
+                <div class="px-6 md:px-12 mb-16 flex flex-col md:flex-row justify-between md:items-end gap-8 relative z-20 text-brand-light">
+                    <h2 class="text-[10vw] md:text-[8vw] font-serif leading-[0.8] tracking-tighter">SELEÇÃO<br>EXCLUSIVA</h2>
+                    <p class="font-sans font-light max-w-sm text-lg opacity-80 md:pb-4">A excelência em cada detalhe. Onde a tradição encontra o frescor diário para a sua mesa.</p>
+                </div>
+
+                <div class="accordion-container border-y border-brand-light/20" id="accordion-group">
+                    
+                    <div class="accordion-item border-r border-brand-light/20 group">
+                        <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=1200&auto=format&fit=crop" class="accordion-img" alt="Hortifruti">
+                        <div class="accordion-overlay"></div>
+                        <div class="absolute inset-0 p-6 md:p-10 flex flex-col justify-end text-brand-light">
+                            <div class="accordion-title-container flex items-center gap-4">
+                                <span class="text-brand-warm font-serif italic text-2xl md:text-3xl opacity-80">01</span>
+                                <h3 class="text-3xl md:text-5xl lg:text-7xl font-serif leading-none tracking-tighter">Hortifruti</h3>
+                            </div>
+                            <div class="accordion-content md:pl-16">
+                                <p class="font-sans font-light text-brand-light/90 text-sm md:text-base max-w-md mt-4 leading-relaxed">
+                                    Cores vibrantes e sabores autênticos. Recebemos diariamente frutas e legumes selecionados diretamente dos produtores locais.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item border-r border-brand-light/20 group">
+                        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=1200&auto=format&fit=crop" class="accordion-img" alt="Padaria">
+                        <div class="accordion-overlay"></div>
+                        <div class="absolute inset-0 p-6 md:p-10 flex flex-col justify-end text-brand-light">
+                            <div class="accordion-title-container flex items-center gap-4">
+                                <span class="text-brand-warm font-serif italic text-2xl md:text-3xl opacity-80">02</span>
+                                <h3 class="text-3xl md:text-5xl lg:text-7xl font-serif leading-none tracking-tighter">Padaria</h3>
+                            </div>
+                            <div class="accordion-content md:pl-16">
+                                <p class="font-sans font-light text-brand-light/90 text-sm md:text-base max-w-md mt-4 leading-relaxed">
+                                    Pães de fermentação natural, bolos artesanais e fornadas quentes que perfumam o ar a cada hora do dia.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item border-r border-brand-light/20 group">
+                        <img src="https://images.unsplash.com/photo-1588168333986-5078d3ae3976?q=80&w=1200&auto=format&fit=crop" class="accordion-img" alt="Açougue">
+                        <div class="accordion-overlay"></div>
+                        <div class="absolute inset-0 p-6 md:p-10 flex flex-col justify-end text-brand-light">
+                            <div class="accordion-title-container flex items-center gap-4">
+                                <span class="text-brand-warm font-serif italic text-2xl md:text-3xl opacity-80">03</span>
+                                <h3 class="text-3xl md:text-5xl lg:text-7xl font-serif leading-none tracking-tighter">Açougue</h3>
+                            </div>
+                            <div class="accordion-content md:pl-16">
+                                <p class="font-sans font-light text-brand-light/90 text-sm md:text-base max-w-md mt-4 leading-relaxed">
+                                    Respeito ao corte e foco na maciez. Especialistas preparados para oferecer desde as carnes diárias até cortes nobres.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item group">
+                        <img src="https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?q=80&w=1200&auto=format&fit=crop" class="accordion-img" alt="Adega">
+                        <div class="accordion-overlay"></div>
+                        <div class="absolute inset-0 p-6 md:p-10 flex flex-col justify-end text-brand-light">
+                            <div class="accordion-title-container flex items-center gap-4">
+                                <span class="text-brand-warm font-serif italic text-2xl md:text-3xl opacity-80">04</span>
+                                <h3 class="text-3xl md:text-5xl lg:text-7xl font-serif leading-none tracking-tighter">Adega</h3>
+                            </div>
+                            <div class="accordion-content md:pl-16">
+                                <p class="font-sans font-light text-brand-light/90 text-sm md:text-base max-w-md mt-4 leading-relaxed">
+                                    Vinhos, cervejas artesanais e destilados selecionados para harmonizar com os seus melhores momentos.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- GALERIA HORIZONTAL (Apenas Desktop) -->
+            <section class="bg-brand-light overflow-hidden hidden md:block" id="horizontal-wrapper">
+                <div class="h-screen w-[300vw] flex" id="horizontal-container">
+                    <div class="w-screen h-screen flex flex-col justify-center px-12 relative">
+                        <h2 class="text-[12vw] font-serif leading-none tracking-tighter absolute top-20 text-brand-warm opacity-30 z-0">ESPAÇOS</h2>
+                        <div class="w-[60%] h-[60vh] mx-auto overflow-hidden relative z-10 shadow-2xl rounded-xl">
+                            <img src="https://images.unsplash.com/photo-1534723452862-4c874018d66d?q=80&w=1200&auto=format&fit=crop" class="w-full h-full object-cover" alt="Interior">
+                        </div>
+                    </div>
+                    <div class="w-screen h-screen flex flex-col justify-center px-12 relative">
+                        <div class="flex items-center justify-between w-full h-[60vh]">
+                            <div class="w-[45%] h-full overflow-hidden shadow-2xl rounded-xl">
+                                <img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover" alt="Frutas">
+                            </div>
+                            <div class="w-[45%] h-[80%] overflow-hidden shadow-2xl self-end rounded-xl">
+                                <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover" alt="Pães">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-screen h-screen flex flex-col justify-center items-center px-12 relative">
+                        <div class="w-[70%] h-[70vh] overflow-hidden shadow-2xl rounded-xl">
+                            <img src="https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?q=80&w=1200&auto=format&fit=crop" class="w-full h-full object-cover" alt="Frios">
+                        </div>
+                        <h2 class="text-[8vw] font-serif leading-none tracking-tighter absolute bottom-10 right-10 text-brand-dark z-20">EXPERIência</h2>
+                    </div>
+                </div>
+            </section>
+
+            <!-- GALERIA MOBILE EDITORIAL (Sem Sobreposições + Novos Efeitos) -->
+            <section class="bg-brand-light py-24 px-6 md:hidden relative z-20 overflow-hidden">
+                
+                <div class="overflow-hidden mb-12">
+                    <h2 class="text-[15vw] font-serif leading-[0.8] tracking-tighter text-brand-dark relative z-10 mobile-gal-title">ESPAÇOS &<br><span class="text-brand-warm">EXPERIÊNCIA</span></h2>
+                </div>
+                
+                <div class="flex flex-col relative mt-4 gap-20">
+                    
+                    <!-- Foto 1 (Esquerda com Badge) -->
+                    <div class="relative self-start w-[90%]">
+                        <div class="w-full h-[50vh] rounded-2xl overflow-hidden shadow-2xl relative z-10 mobile-gal-img" data-direction="-50">
+                            <!-- origin-top melhora o scroll parallax visualmente -->
+                            <img src="https://images.unsplash.com/photo-1534723452862-4c874018d66d?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover scale-[1.3] mobile-img-inner origin-top" alt="Interior do Mercado">
+                        </div>
+                        <!-- Etiqueta Flutuante Decorativa -->
+                        <div class="absolute -bottom-5 right-6 z-20 overflow-hidden mobile-gal-badge shadow-lg rounded-full">
+                            <span class="bg-brand-dark text-brand-light px-5 py-2 text-xs uppercase tracking-[0.2em] font-sans block">Ambiente</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Foto 2 (Direita com Badge) -->
+                    <div class="relative self-end w-[85%] mt-8">
+                        <div class="w-full h-[45vh] rounded-2xl overflow-hidden shadow-2xl relative z-10 mobile-gal-img" data-direction="50">
+                            <img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?q=80&w=600&auto=format&fit=crop" class="w-full h-full object-cover scale-[1.3] mobile-img-inner origin-top" alt="Frutas Frescas">
+                        </div>
+                        <div class="absolute -bottom-5 left-6 z-20 overflow-hidden mobile-gal-badge shadow-lg rounded-full">
+                            <span class="bg-brand-dark text-brand-warm px-5 py-2 text-xs uppercase tracking-[0.2em] font-sans block">Frescor</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Foto 3 (Centro, Larga com Badge) -->
+                    <div class="relative self-center w-[95%] mt-8">
+                        <div class="w-full h-[55vh] rounded-2xl overflow-hidden shadow-2xl relative z-10 mobile-gal-img" data-scale="true">
+                            <img src="https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover scale-[1.3] mobile-img-inner origin-top" alt="Queijos e Frios">
+                        </div>
+                        <div class="absolute -top-5 right-6 z-20 overflow-hidden mobile-gal-badge shadow-lg rounded-full">
+                            <span class="bg-brand-dark text-brand-light px-5 py-2 text-xs uppercase tracking-[0.2em] font-sans block">Seleção</span>
+                        </div>
+                    </div>
+                    
+                </div>
+            </section>
+
+            <!-- FOOTER MONUMENTAL EDITORIAL -->
+            <footer class="bg-brand-dark text-brand-light pt-24 pb-8 px-6 md:px-12 relative z-20 overflow-hidden" id="contato">
+                <div class="absolute top-0 right-[5%] w-64 h-[400px] opacity-[0.15] pointer-events-none mix-blend-overlay hidden md:block">
+                    <img src="https://images.unsplash.com/photo-1550989460-0adf9ea622e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover" alt="Background Footer">
+                </div>
+
+                <div class="max-w-[1600px] mx-auto relative z-10">
+                    
+                    <div class="flex flex-col items-center justify-center border-b border-brand-light/20 pb-16 mb-16 text-center">
+                        <div class="flex flex-col sm:flex-row gap-16 sm:gap-32">
+                            <div>
+                                <span class="uppercase tracking-[0.2em] text-brand-warm text-xs mb-6 block font-sans">Localização</span>
+                                <p class="font-sans font-light text-lg opacity-80 mb-2">Rua Dominique Level 260,</p>
+                                <p class="font-sans font-light text-lg opacity-80 mb-6">Paracambi - RJ, 26600-000</p>
+                                <a href="#" class="inline-block uppercase tracking-[0.2em] font-sans text-xs hover-trigger hover:text-brand-warm transition-colors border-b border-brand-warm/30 pb-1">Abrir no Mapa</a>
+                            </div>
+                            <div>
+                                <span class="uppercase tracking-[0.2em] text-brand-warm text-xs mb-6 block font-sans">Contato</span>
+                                <a href="tel:+5521999999999" class="block font-sans font-light text-lg opacity-80 hover:text-brand-warm transition-colors mb-2 hover-trigger">(21) 99999-9999</a>
+                                <a href="mailto:contato@donabalbina.com" class="block font-sans font-light text-lg opacity-80 hover:text-brand-warm transition-colors hover-trigger">contato@donabalbina.com</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col items-center justify-center w-full relative mb-12">
+                        <h1 class="text-[19vw] md:text-[14vw] font-serif leading-none tracking-tighter text-brand-light/90 hover:text-brand-warm transition-colors duration-700 cursor-default select-none mix-blend-difference z-10">BALBINA</h1>
+                        <div class="absolute inset-0 flex justify-center items-center pointer-events-none z-0">
+                            <div class="h-[1px] w-full bg-brand-light/10 absolute top-1/2"></div>
+                            <span class="uppercase tracking-[0.8em] md:tracking-[1.5em] text-[10px] md:text-xs text-brand-light/60 pl-[1em] bg-brand-dark px-4 font-sans mix-blend-normal">Tradição de gerações</span>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col items-center text-[10px] md:text-xs uppercase tracking-widest font-sans opacity-70 gap-6">
+                        <!-- Logos das Redes Sociais em Botões Circulares Oficiais -->
+                        <div class="flex gap-6 mb-4">
+                            <!-- Instagram Oficial -->
+                            <a href="#" aria-label="Instagram" class="w-12 h-12 md:w-14 md:h-14 rounded-full border border-brand-light/30 flex items-center justify-center hover:bg-brand-light hover:text-brand-dark transition-all duration-300 hover-trigger">
+                                <svg class="w-5 h-5 md:w-6 md:h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                  <path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z" clip-rule="evenodd" />
+                                </svg>
+                            </a>
+                            <!-- Facebook Oficial -->
+                            <a href="#" aria-label="Facebook" class="w-12 h-12 md:w-14 md:h-14 rounded-full border border-brand-light/30 flex items-center justify-center hover:bg-brand-light hover:text-brand-dark transition-all duration-300 hover-trigger">
+                                <svg class="w-5 h-5 md:w-6 md:h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                  <path fill-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clip-rule="evenodd" />
+                                </svg>
+                            </a>
+                            <!-- WhatsApp Oficial -->
+                            <a href="#" aria-label="WhatsApp" class="w-12 h-12 md:w-14 md:h-14 rounded-full border border-brand-light/30 flex items-center justify-center hover:bg-brand-light hover:text-brand-dark transition-all duration-300 hover-trigger">
+                                <svg class="w-5 h-5 md:w-6 md:h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12.031 2C6.486 2 2 6.488 2 12.035c0 1.765.461 3.493 1.34 5.01L2 22l5.09-1.326A9.986 9.986 0 0012.031 22c5.542 0 10.029-4.486 10.029-10.035S17.573 2 12.031 2zm0 18.344a8.318 8.318 0 01-4.24-1.155l-.304-.18-3.155.827.842-3.076-.197-.313A8.347 8.347 0 013.655 12.03c0-4.614 3.754-8.37 8.376-8.37 4.623 0 8.376 3.756 8.376 8.37s-3.753 8.369-8.376 8.369zm4.6-6.287c-.252-.126-1.493-.738-1.724-.823-.23-.084-.4-.126-.569.126-.168.252-.65 .823-.798.991-.148.168-.295.19-.547.063-2.383-1.196-3.447-2.033-4.425-3.69-.148-.251-.016-.388.11-.513.113-.113.252-.294.378-.441.126-.148.168-.252.252-.421.084-.168.042-.315-.021-.441-.063-.126-.569-1.369-.778-1.874-.204-.492-.41-.425-.569-.433-.148-.007-.315-.007-.484-.007-.168 0-.441.063-.672.315-.231.252-.882.862-.882 2.102 0 1.24 1.018 2.44 1.155 2.607.137.168 1.776 2.71 4.301 3.8.6.258 1.068.411 1.433.526.604.192 1.154.165 1.588.1.488-.074 1.493-.61 1.704-1.2.21-.59.21-1.096.148-1.202-.063-.105-.231-.168-.483-.294z" />
+                                </svg>
+                            </a>
+                        </div>
+                        <p class="opacity-60">© Feito por Caique Alonso. Todos os direitos reservados.</p>
+                    </div>
+                </div>
+            </footer>
+
+        </div>
+    </main>
+<script src="script.js"></script>
+</body>
+</html>
